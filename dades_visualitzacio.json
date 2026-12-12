@@ -1,0 +1,631 @@
+{
+  "hot": [
+    {
+      "hotel": "City Hotel",
+      "n": 78089,
+      "c": 42.2,
+      "c_nr": 30.9
+    },
+    {
+      "hotel": "Resort Hotel",
+      "n": 39306,
+      "c": 28.1,
+      "c_nr": 25
+    }
+  ],
+  "mo": [
+    {
+      "hotel": "City Hotel",
+      "mes": 1,
+      "adr": 84.4,
+      "dur": 2.82,
+      "arr": 1096,
+      "occ": 104
+    },
+    {
+      "hotel": "City Hotel",
+      "mes": 2,
+      "adr": 88.4,
+      "dur": 2.91,
+      "arr": 1494,
+      "occ": 149
+    },
+    {
+      "hotel": "City Hotel",
+      "mes": 3,
+      "adr": 92.1,
+      "dur": 3.03,
+      "arr": 1992,
+      "occ": 193
+    },
+    {
+      "hotel": "City Hotel",
+      "mes": 4,
+      "adr": 113.5,
+      "dur": 3.05,
+      "arr": 1978,
+      "occ": 203
+    },
+    {
+      "hotel": "City Hotel",
+      "mes": 5,
+      "adr": 123.2,
+      "dur": 2.85,
+      "arr": 2238,
+      "occ": 205
+    },
+    {
+      "hotel": "City Hotel",
+      "mes": 6,
+      "adr": 119.7,
+      "dur": 2.84,
+      "arr": 2146,
+      "occ": 201
+    },
+    {
+      "hotel": "City Hotel",
+      "mes": 7,
+      "adr": 118,
+      "dur": 3.06,
+      "arr": 1561,
+      "occ": 213
+    },
+    {
+      "hotel": "City Hotel",
+      "mes": 8,
+      "adr": 121,
+      "dur": 3.16,
+      "arr": 1755,
+      "occ": 180
+    },
+    {
+      "hotel": "City Hotel",
+      "mes": 9,
+      "adr": 115.6,
+      "dur": 2.8,
+      "arr": 2090,
+      "occ": 197
+    },
+    {
+      "hotel": "City Hotel",
+      "mes": 10,
+      "adr": 104.6,
+      "dur": 2.82,
+      "arr": 2108,
+      "occ": 191
+    },
+    {
+      "hotel": "City Hotel",
+      "mes": 11,
+      "adr": 89.2,
+      "dur": 2.95,
+      "arr": 1304,
+      "occ": 131
+    },
+    {
+      "hotel": "City Hotel",
+      "mes": 12,
+      "adr": 92.3,
+      "dur": 3.05,
+      "arr": 1138,
+      "occ": 107
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 1,
+      "adr": 50.2,
+      "dur": 2.74,
+      "arr": 906,
+      "occ": 83
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 2,
+      "adr": 55.4,
+      "dur": 3.06,
+      "arr": 1128,
+      "occ": 116
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 3,
+      "adr": 58.3,
+      "dur": 3.75,
+      "arr": 1258,
+      "occ": 150
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 4,
+      "adr": 77.6,
+      "dur": 3.83,
+      "arr": 1246,
+      "occ": 158
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 5,
+      "adr": 78.5,
+      "dur": 4.3,
+      "arr": 1237,
+      "occ": 171
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 6,
+      "adr": 109.9,
+      "dur": 5.42,
+      "arr": 1000,
+      "occ": 176
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 7,
+      "adr": 152.8,
+      "dur": 5.26,
+      "arr": 1027,
+      "occ": 178
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 8,
+      "adr": 183.7,
+      "dur": 5.23,
+      "arr": 1071,
+      "occ": 180
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 9,
+      "adr": 97.6,
+      "dur": 5.25,
+      "arr": 1038,
+      "occ": 179
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 10,
+      "adr": 63.6,
+      "dur": 3.85,
+      "arr": 1251,
+      "occ": 163
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 11,
+      "adr": 50.2,
+      "dur": 3.59,
+      "arr": 959,
+      "occ": 121
+    },
+    {
+      "hotel": "Resort Hotel",
+      "mes": 12,
+      "adr": 71.5,
+      "dur": 3.17,
+      "arr": 964,
+      "occ": 94
+    }
+  ],
+  "dep": [
+    {
+      "dep": "No Deposit",
+      "n": 102647,
+      "c": 28.7
+    },
+    {
+      "dep": "Non Refund",
+      "n": 14586,
+      "c": 99.4
+    },
+    {
+      "dep": "Refundable",
+      "n": 162,
+      "c": 22.2
+    }
+  ],
+  "lt": [
+    {
+      "hotel": "City Hotel",
+      "seg": "Corporate",
+      "lt": "0-7",
+      "n": 1332,
+      "c": 8
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Corporate",
+      "lt": "8-30",
+      "n": 809,
+      "c": 13.1
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Corporate",
+      "lt": "31-90",
+      "n": 338,
+      "c": 16.3
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Corporate",
+      "lt": "91-180",
+      "n": 154,
+      "c": 47.4
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Corporate",
+      "lt": ">180",
+      "n": 11,
+      "c": 27.3
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Direct",
+      "lt": "0-7",
+      "n": 2197,
+      "c": 11
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Direct",
+      "lt": "8-30",
+      "n": 1183,
+      "c": 20.5
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Direct",
+      "lt": "31-90",
+      "n": 1222,
+      "c": 22.3
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Direct",
+      "lt": "91-180",
+      "n": 994,
+      "c": 18.5
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Direct",
+      "lt": ">180",
+      "n": 364,
+      "c": 24.7
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Groups",
+      "lt": "0-7",
+      "n": 337,
+      "c": 13.4
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Groups",
+      "lt": "8-30",
+      "n": 792,
+      "c": 24.6
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Groups",
+      "lt": "31-90",
+      "n": 1696,
+      "c": 23.4
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Groups",
+      "lt": "91-180",
+      "n": 1278,
+      "c": 27
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Groups",
+      "lt": ">180",
+      "n": 2067,
+      "c": 47
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Offline TA/TO",
+      "lt": "0-7",
+      "n": 1011,
+      "c": 17.2
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Offline TA/TO",
+      "lt": "8-30",
+      "n": 1449,
+      "c": 14.5
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Offline TA/TO",
+      "lt": "31-90",
+      "n": 3443,
+      "c": 20.3
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Offline TA/TO",
+      "lt": "91-180",
+      "n": 2869,
+      "c": 22.1
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Offline TA/TO",
+      "lt": ">180",
+      "n": 2882,
+      "c": 20
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Online TA",
+      "lt": "0-7",
+      "n": 4852,
+      "c": 11.6
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Online TA",
+      "lt": "8-30",
+      "n": 7646,
+      "c": 34.5
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Online TA",
+      "lt": "31-90",
+      "n": 11744,
+      "c": 39.7
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Online TA",
+      "lt": "91-180",
+      "n": 9412,
+      "c": 43.1
+    },
+    {
+      "hotel": "City Hotel",
+      "seg": "Online TA",
+      "lt": ">180",
+      "n": 4873,
+      "c": 51.9
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Corporate",
+      "lt": "0-7",
+      "n": 1304,
+      "c": 7.3
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Corporate",
+      "lt": "8-30",
+      "n": 493,
+      "c": 17
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Corporate",
+      "lt": "31-90",
+      "n": 388,
+      "c": 37.9
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Corporate",
+      "lt": "91-180",
+      "n": 32,
+      "c": 15.6
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Corporate",
+      "lt": ">180",
+      "n": 15,
+      "c": 0
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Direct",
+      "lt": "0-7",
+      "n": 2879,
+      "c": 5.8
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Direct",
+      "lt": "8-30",
+      "n": 1085,
+      "c": 17.7
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Direct",
+      "lt": "31-90",
+      "n": 1139,
+      "c": 19.1
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Direct",
+      "lt": "91-180",
+      "n": 806,
+      "c": 19.6
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Direct",
+      "lt": ">180",
+      "n": 473,
+      "c": 26
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Groups",
+      "lt": "0-7",
+      "n": 263,
+      "c": 12.5
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Groups",
+      "lt": "8-30",
+      "n": 497,
+      "c": 24.5
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Groups",
+      "lt": "31-90",
+      "n": 747,
+      "c": 30
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Groups",
+      "lt": "91-180",
+      "n": 832,
+      "c": 23.1
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Groups",
+      "lt": ">180",
+      "n": 1876,
+      "c": 23.4
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Offline TA/TO",
+      "lt": "0-7",
+      "n": 825,
+      "c": 5
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Offline TA/TO",
+      "lt": "8-30",
+      "n": 937,
+      "c": 11.8
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Offline TA/TO",
+      "lt": "31-90",
+      "n": 1508,
+      "c": 11.7
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Offline TA/TO",
+      "lt": "91-180",
+      "n": 2046,
+      "c": 13.4
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Offline TA/TO",
+      "lt": ">180",
+      "n": 1908,
+      "c": 19.4
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Online TA",
+      "lt": "0-7",
+      "n": 3266,
+      "c": 6
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Online TA",
+      "lt": "8-30",
+      "n": 3203,
+      "c": 26.6
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Online TA",
+      "lt": "31-90",
+      "n": 4644,
+      "c": 39.9
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Online TA",
+      "lt": "91-180",
+      "n": 3792,
+      "c": 48.5
+    },
+    {
+      "hotel": "Resort Hotel",
+      "seg": "Online TA",
+      "lt": ">180",
+      "n": 2600,
+      "c": 56.7
+    }
+  ],
+  "ota": [
+    {
+      "hotel": "City Hotel",
+      "per": "Jul-Ago 2015",
+      "p": 20
+    },
+    {
+      "hotel": "City Hotel",
+      "per": "Jul-Ago 2016",
+      "p": 66
+    },
+    {
+      "hotel": "City Hotel",
+      "per": "Jul-Ago 2017",
+      "p": 67
+    },
+    {
+      "hotel": "Resort Hotel",
+      "per": "Jul-Ago 2015",
+      "p": 50
+    },
+    {
+      "hotel": "Resort Hotel",
+      "per": "Jul-Ago 2016",
+      "p": 59
+    },
+    {
+      "hotel": "Resort Hotel",
+      "per": "Jul-Ago 2017",
+      "p": 64
+    },
+    {
+      "hotel": "City Hotel",
+      "per": "Gen-Jun 2016",
+      "p": 47
+    },
+    {
+      "hotel": "City Hotel",
+      "per": "Gen-Jun 2017",
+      "p": 56
+    },
+    {
+      "hotel": "Resort Hotel",
+      "per": "Gen-Jun 2016",
+      "p": 37
+    },
+    {
+      "hotel": "Resort Hotel",
+      "per": "Gen-Jun 2017",
+      "p": 46
+    }
+  ]
+}

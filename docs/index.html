@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservar d'hora, cancel·lar més</title>
+<meta name="claude:search" content="Història visual amb dades sobre l'estacionalitat i les cancel·lacions de reserves en dos hotels de Portugal, un urbà i un de vacances. Mostra com la cancel·lació creix amb l'antelació sobretot a les agències en línia, amb gràfics interactius de línies i barres i selector d'hotel. Data storytelling, visualització narrativa, anàlisi de reserves hoteleres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--alt:light-dark(#eef3fb,#122238);--ink:light-dark(#10203a,#e8eef8);--mute:light-dark(#5a6a82,#9fb0c8);--rule:light-dark(#d5dde9,#2a3c57);--city:light-dark(#1f4fbf,#6f97ff);--resort:light-dark(#d98a12,#f0ae45);--hot:light-dark(#d93a22,#ff6a4f);--gray:light-dark(#b3bfcf,#4a5d78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.2vw,54px)}h2{font-size:clamp(26px,3.4vw,38px)}
+p{max-width:68ch;margin:.5em 0 1em}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.alt{background:var(--alt)}
+.k{color:var(--mute);font-size:14px}
+svg text{font:13px Inter,sans-serif;fill:var(--mute)}
+.rsrc{display:block;margin-top:2px;opacity:.85}.rsrc code{font-size:12.5px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .12s;z-index:9;max-width:240px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.seg button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.figs b{display:block;font:800 clamp(28px,3.6vw,42px)/1 Archivo,sans-serif}
+.figs span{font-size:14px;color:var(--mute);display:block;margin-top:6px;line-height:1.35}
+.lede{font-size:18px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band">
+ <div class="in hero">
+  <div>
+   <p class="k">Dos hotels de Portugal · 117.395 reserves amb arribada entre juliol de 2015 i agost de 2017</p>
+   <h1>A les agències en línia, la meitat de les reserves fetes amb més de sis mesos d'antelació acaben cancel·lades</h1>
+   <p class="lede">Qui reserva per internet amb molt de marge té molta més probabilitat de no venir que qui reserva l'última setmana. I aquest canal ja és més de la meitat del negoci.</p>
+   <div class="figs">
+    <div><b style="color:var(--city)">×4,5</b><span>a l'hotel urbà, qui reserva amb més de 180 dies d'antelació cancel·la 4,5 vegades més que qui reserva amb 0–7 dies</span></div>
+    <div><b style="color:var(--resort)">×9,5</b><span>la mateixa comparació a l'hotel de vacances: 9,5 vegades més</span></div>
+    <div><b style="color:var(--hot)">56%</b><span>de les reserves del 2017 (gener–agost) arriben per agència en línia</span></div>
+   </div>
+  </div>
+  <figure style="margin:0">
+   <svg id="g0" width="100%" height="340" role="img" aria-label="Taxa de cancel·lació de les reserves d'agència en línia segons l'antelació, per hotel"></svg>
+   <figcaption class="k">Cancel·lació de les reserves d'agència en línia (Online TA) segons els dies d'antelació. Exclou les reserves «Non Refund» (vegeu més avall). <span class="rsrc">Versió en R: <code>grafics/00_capcalera.png</code> (notebook, secció 7.2).</span></figcaption>
+  </figure>
+ </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.obs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:10px}
+.obs b{font:800 26px/1.1 Archivo,sans-serif;display:block}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
+.how{background:var(--bg);border-radius:10px;padding:clamp(18px,3vw,32px);margin-top:28px}
+.how h3{font:800 22px/1.2 Archivo,sans-serif;margin:0 0 .4em}
+.calc{display:grid;gap:10px;margin:14px 0;font-size:17px}
+.calc div{padding:10px 14px;border-left:4px solid var(--resort);background:var(--alt);border-radius:0 6px 6px 0}
+.calc span{display:inline-block;width:4.5em;font-weight:600;color:var(--resort)}
+@media(max-width:820px){.two,.obs,.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="context">
+ <div class="in">
+  <p class="k">1 · Context</p>
+  <h2>A la platja, l'estiu no porta més gent: porta estades més llargues</h2>
+  <p>L'hotel urbà (Lisboa) té el doble de reserves que el de vacances (Algarve). Per veure com es mou l'any a cada un, mirem tres coses per mes: quanta gent <b>arriba</b>, quantes habitacions estan <b>ocupades</b> cada nit i quant costa la nit. Només es compten les reserves que sí que van arribar, i en mitjana per any.</p>
+  <div class="seg" role="group" aria-label="Hotel">
+   <button id="c-city" aria-pressed="false" data-h="City Hotel">Hotel urbà</button>
+   <button id="c-res" aria-pressed="true" data-h="Resort Hotel">Hotel de vacances</button>
+  </div>
+  <div class="three">
+   <figure style="margin:0"><svg id="g1a" width="100%" height="230" role="img" aria-label="Arribades mitjanes per mes"></svg><figcaption class="k">Arribades al mes. <span class="rsrc">Versió en R: <code>grafics/02a_arribades_mes.png</code> (notebook, secció 7.4).</span></figcaption></figure>
+   <figure style="margin:0"><svg id="g1c" width="100%" height="230" role="img" aria-label="Habitacions ocupades per nit"></svg><figcaption class="k">Habitacions ocupades cada nit (mitjana). <span class="rsrc">Versió en R: <code>grafics/02b_ocupacio_per_nit.png</code> (notebook, secció 7.5).</span></figcaption></figure>
+   <figure style="margin:0"><svg id="g1b" width="100%" height="230" role="img" aria-label="Preu mitjà per nit per mes"></svg><figcaption class="k">Preu mitjà per nit (€). <span class="rsrc">Versió en R: <code>grafics/02c_preu_mes.png</code> (notebook, secció 7.4).</span></figcaption></figure>
+  </div>
+  <div class="obs" id="obs"></div>
+  <div class="how">
+   <h3>Com pot ser que arribi la mateixa gent i l'hotel estigui el doble de ple?</h3>
+   <p>Les <b>arribades</b> compten la gent que entra per la porta aquell mes. Les <b>habitacions ocupades</b> compten també els que ja eren dins. Si cada client es queda el doble de nits, l'hotel s'omple el doble encara que entri la mateixa gent.</p>
+   <p style="margin-bottom:0">Amb les xifres de l'hotel de vacances:</p>
+   <div class="calc">
+    <div><span>Gener</span><b>906</b> arribades × <b>2,7</b> nits ÷ 31 dies ≈ <b>80</b> habitacions ocupades cada nit</div>
+    <div><span>Agost</span><b>1.071</b> arribades × <b>5,2</b> nits ÷ 31 dies ≈ <b>180</b> habitacions ocupades cada nit</div>
+   </div>
+   <p>I de juny a setembre aquesta xifra es queda clavada a uns 180. Sembla que l'hotel <b>és ple</b>: si no hi caben més clients i a més s'hi queden més dies, no poden entrar més arribades. El que puja és el preu, que gairebé es quadruplica. Les dades no diuen quantes habitacions té l'hotel, així que això és una deducció, no un fet comprovat.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.bars{display:grid;gap:12px;margin:18px 0}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+.track{height:30px;background:var(--rule);border-radius:4px;overflow:hidden}
+.fill{height:100%;border-radius:4px}
+.row strong{font:800 20px Archivo,sans-serif;text-align:end}
+.clues{padding-left:1.2em;margin:0 0 1em}.clues li{margin:.35em 0}.clues b{color:var(--hot)}
+</style>
+<section class="band" id="trap">
+ <div class="in two">
+  <div>
+   <p class="k">2 · Abans d'interpretar, comprovar</p>
+   <h2>Una trampa a les dades: les reserves «no reemborsables» es cancel·len gairebé totes</h2>
+   <p>La variable <b>deposit_type</b> diu si el client va pagar per avançat. L'article que descriu les dades (Antonio et al., 2019) explica com es va calcular: es van sumar els pagaments registrats abans de l'arribada o de la cancel·lació, i si cobrien <b>tot el cost de l'estada</b>, la reserva es va marcar com a «Non Refund». No és la tarifa que va triar el client, sinó una etiqueta calculada després.</p>
+   <p>Si algú ha pagat tota l'estada, el lògic és que vingui. A les dades passa al revés: el <b>99,4%</b> de les 14.586 reserves «Non Refund» estan cancel·lades. L'article no explica per què. Hem buscat pistes i totes apunten al mateix: no són clients individuals, sinó <b>blocs d'habitacions</b> que agències i turoperadors reserven i després alliberen.</p>
+   <ul class="clues">
+    <li><b>96%</b> arriben en paquets de 10 o més reserves idèntiques: mateixa agència, mateix dia d'arribada i fetes el mateix dia.</li>
+    <li><b>99,8%</b> no tenen cap petició especial, mentre que gairebé la meitat de les reserves normals en tenen alguna.</li>
+    <li><b>1.357</b> es van cancel·lar el mateix dia, el 21 d'octubre de 2015.</li>
+   </ul>
+   <p>Per això, en les anàlisis de cancel·lació <b>les deixem fora</b>: al gràfic de la capçalera i als de les seccions 3 i 4. Els gràfics de context no se'n ressenten, perquè només compten reserves que sí que van arribar. Excloure-les canvia molt el resultat: la cancel·lació de l'hotel urbà baixa del 42% al 31%, i la diferència entre els dos hotels es feia més gran del que és.</p>
+  </div>
+  <div>
+   <div class="bars" id="dep"></div>
+   <p class="k">Percentatge de reserves cancel·lades segons el tipus de dipòsit. Entre parèntesis, nombre de reserves. <span class="rsrc">Versió en R: <code>grafics/01_diposit.png</code> (notebook, secció 7.1).</span></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0 0}
+.key button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.key button:focus-visible{outline:3px solid var(--hot)}
+.key i{width:22px;height:4px;border-radius:2px;display:inline-block}
+</style>
+<section class="band alt" id="core">
+ <div class="in">
+  <p class="k">3 · La troballa</p>
+  <h2>L'antelació dispara la cancel·lació sobretot en un canal: l'agència en línia</h2>
+  <p>Si mirem tots els canals junts, sembla que reservar d'hora fa cancel·lar més a tot arreu. Separant-los, només l'agència en línia puja tram a tram i a tots dos hotels, fins a superar el 50%. Els turoperadors tradicionals i la reserva directa no passen del 26% en cap tram. Altres pujades es donen en un sol tram: els grups de l'hotel urbà reservats amb més de sis mesos (47%) i les poques reserves d'empresa fetes amb 3–6 mesos (154 reserves). Passa el cursor per sobre d'un punt per veure'n el valor i el nombre de reserves; toca un canal de la llegenda per ressaltar-lo.</p>
+  <div class="seg" role="group" aria-label="Hotel">
+   <button id="l-city" aria-pressed="true" data-h="City Hotel">Hotel urbà</button>
+   <button id="l-res" aria-pressed="false" data-h="Resort Hotel">Hotel de vacances</button>
+  </div>
+  <svg id="g3" width="100%" height="380" role="img" aria-label="Taxa de cancel·lació per antelació i canal"></svg>
+  <div class="key" id="key"></div>
+  <p class="k">Exclou reserves «Non Refund». Es mostren els cinc segments amb més volum. Els trams amb menys de 50 reserves no es dibuixen. <span class="rsrc">Versió en R: <code>grafics/04_antelacio_canal.png</code> (notebook, secció 7.2).</span></p>
+  <p>Abans de donar-ho per bo ho hem comprovat de dues maneres. El patró es repeteix cada any (2015, 2016 i 2017). I es manté si comparem reserves de preu semblant dins el mateix mes. El preu, en canvi, gairebé no hi influeix: entre les reserves més barates del mes i les més cares, la cancel·lació varia uns pocs punts.</p>
+ </div>
+</section>
+
+<style>
+.slopes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,48px);margin-top:12px}
+@media(max-width:820px){.slopes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="growth">
+ <div class="in">
+  <p class="k">4 · Per què importa ara</p>
+  <h2>I aquest canal no para de créixer</h2>
+  <p>Hem comparat períodes equivalents, perquè 2015 i 2017 són anys incomplets a les dades. En tots dos hotels, la part de reserves que arriba per agència en línia puja any rere any. El 2015 l'estiu de l'hotel urbà va ser excepcional: el 53% de les reserves eren de grups, i més d'un terç d'aquests grups eren blocs «Non Refund».</p>
+  <div class="slopes">
+   <figure style="margin:0"><svg id="g4a" width="100%" height="250" role="img" aria-label="Pes de l'agència en línia, gener a juny 2016 i 2017"></svg><figcaption class="k">Gener–juny: % de reserves per agència en línia</figcaption></figure>
+   <figure style="margin:0"><svg id="g4b" width="100%" height="250" role="img" aria-label="Pes de l'agència en línia, juliol i agost 2015 a 2017"></svg><figcaption class="k">Juliol–agost: % de reserves per agència en línia. <span class="rsrc">Versió en R: <code>grafics/05_pes_agencia_linia.png</code> (notebook, secció 7.3).</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+.end{background:var(--ink);color:var(--bg)}
+.end .k{color:inherit;opacity:.75}
+.picto{display:grid;gap:12px;margin:20px 0 6px;max-width:760px}
+.prow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.2em;gap:12px;align-items:center}
+.sq{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:360px}
+.sq i{aspect-ratio:1;border:2px solid currentColor;border-radius:3px}
+.prow b{font:800 22px Archivo,sans-serif;text-align:end}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr) 3.2em}.prow span{grid-column:1/-1}}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:14px}
+.cols h3{font:800 20px/1.2 Archivo,sans-serif;margin:0 0 .4em}
+.cols p{font-size:15.5px;margin:0}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band end" id="end">
+ <div class="in">
+  <p class="k">5 · Conclusió</p>
+  <h2>Una sola política de cancel·lació ja no serveix per a tots els canals</h2>
+  <p>Una reserva no val el mateix segons per on i quan arriba. De cada 10 reserves en línia fetes amb més de sis mesos de marge, només se'n presenten 4,6. De cada 10 fetes per turoperador amb el mateix marge, se'n presenten 8. Per a qui gestiona ingressos, això vol dir calcular l'overbooking i les condicions de cancel·lació per canal i per antelació, i no amb una xifra única per a tot l'hotel.</p>
+  <div class="picto" id="picto"></div>
+  <p class="k">Reserves que acaben arribant per cada 10 reserves fetes, als dos hotels junts. Quadre ple = la reserva arriba; quadre buit = es cancel·la. Exclou «Non Refund». <span class="rsrc">Versió en R: <code>grafics/06_pictograma.png</code> (notebook, secció 9.1).</span></p>
+  <div class="cols">
+   <div><h3>Què podem afirmar</h3><p>A tots dos hotels i cada any, la cancel·lació de l'agència en línia creix amb l'antelació (de l'11,6% al 51,9% a l'urbà, del 6,0% al 56,7% al de vacances). En la resta de canals creix molt menys o gens.</p></div>
+   <div><h3>Què no ens diuen les dades</h3><p>Per què es cancel·la. Sabem qui cancel·la i amb quina antelació havia reservat, però no el motiu. Per saber-ho caldria preguntar-ho al client en el moment de cancel·lar, per exemple amb un selector de motius al formulari de cancel·lació (canvi de plans, millor preu en un altre lloc, reserva duplicada…).</p></div>
+   <div><h3>Límits de les dades</h3><p>Només dos hotels i 26 mesos. Les reserves «Non Refund» són anòmales i s'han exclòs. El país de l'hoste sovint només es confirma quan arriba a l'hotel: si cancel·la abans, la reserva es queda amb el país que s'hi va posar en reservar, que pot no ser el real. Per això no hem comparat per països. No sabem la capacitat dels hotels, només les reserves.</p></div>
+  </div>
+  <p class="k" style="margin-top:28px">Font: N. Antonio, A. de Almeida i L. Nunes (2019), «Hotel booking demand datasets», <i>Data in Brief</i> 22, 41–49. Neteja segons el notebook de l'assignatura: s'han eliminat les reserves amb 5 o més adults, nens o nadons, amb ADR ≤ 0 o ≥ 1.000 € i les de zero nits o zero persones.</p>
+  <p class="k"><b>Com s'ha fet.</b> Tota l'anàlisi i tots els gràfics es van fer primer en R amb ggplot2, al notebook <code>hotel_bookings_PAC3.R</code> (seccions 7 i 9), que els desa com a imatges a la carpeta <code>grafics/</code>. Aquesta pàgina els torna a dibuixar a partir de les mateixes dades, exportades des d'R a <code>dades_visualitzacio.json</code>, per afegir-hi interactivitat: selectors d'hotel, valors en passar el cursor i ressaltat de canals. Cada xifra de la pàgina coincideix amb el notebook.</p>
+ </div>
+</section>
+
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const D = {"n":[117395],"c":[37.5],"n_nr":[14586],"c_nr":[28.7],"hot":[{"hotel":"City Hotel","n":78089,"c":42.2,"c_nr":30.9},{"hotel":"Resort Hotel","n":39306,"c":28.1,"c_nr":25}],"mo":[{"hotel":"City Hotel","mes":1,"adr":84.4,"dur":2.82,"arr":1096,"occ":104},{"hotel":"City Hotel","mes":2,"adr":88.4,"dur":2.91,"arr":1494,"occ":149},{"hotel":"City Hotel","mes":3,"adr":92.1,"dur":3.03,"arr":1992,"occ":193},{"hotel":"City Hotel","mes":4,"adr":113.5,"dur":3.05,"arr":1978,"occ":203},{"hotel":"City Hotel","mes":5,"adr":123.2,"dur":2.85,"arr":2238,"occ":205},{"hotel":"City Hotel","mes":6,"adr":119.7,"dur":2.84,"arr":2146,"occ":201},{"hotel":"City Hotel","mes":7,"adr":118,"dur":3.06,"arr":1561,"occ":213},{"hotel":"City Hotel","mes":8,"adr":121,"dur":3.16,"arr":1755,"occ":180},{"hotel":"City Hotel","mes":9,"adr":115.6,"dur":2.8,"arr":2090,"occ":197},{"hotel":"City Hotel","mes":10,"adr":104.6,"dur":2.82,"arr":2108,"occ":191},{"hotel":"City Hotel","mes":11,"adr":89.2,"dur":2.95,"arr":1304,"occ":131},{"hotel":"City Hotel","mes":12,"adr":92.3,"dur":3.05,"arr":1138,"occ":107},{"hotel":"Resort Hotel","mes":1,"adr":50.2,"dur":2.74,"arr":906,"occ":83},{"hotel":"Resort Hotel","mes":2,"adr":55.4,"dur":3.06,"arr":1128,"occ":116},{"hotel":"Resort Hotel","mes":3,"adr":58.3,"dur":3.75,"arr":1258,"occ":150},{"hotel":"Resort Hotel","mes":4,"adr":77.6,"dur":3.83,"arr":1246,"occ":158},{"hotel":"Resort Hotel","mes":5,"adr":78.5,"dur":4.3,"arr":1237,"occ":171},{"hotel":"Resort Hotel","mes":6,"adr":109.9,"dur":5.42,"arr":1000,"occ":176},{"hotel":"Resort Hotel","mes":7,"adr":152.8,"dur":5.26,"arr":1027,"occ":178},{"hotel":"Resort Hotel","mes":8,"adr":183.7,"dur":5.23,"arr":1071,"occ":180},{"hotel":"Resort Hotel","mes":9,"adr":97.6,"dur":5.25,"arr":1038,"occ":179},{"hotel":"Resort Hotel","mes":10,"adr":63.6,"dur":3.85,"arr":1251,"occ":163},{"hotel":"Resort Hotel","mes":11,"adr":50.2,"dur":3.59,"arr":959,"occ":121},{"hotel":"Resort Hotel","mes":12,"adr":71.5,"dur":3.17,"arr":964,"occ":94}],"dep":[{"dep":"No Deposit","n":102647,"c":28.7},{"dep":"Non Refund","n":14586,"c":99.4},{"dep":"Refundable","n":162,"c":22.2}],"lt":[{"hotel":"City Hotel","seg":"Corporate","lt":"0-7","n":1332,"c":8},{"hotel":"City Hotel","seg":"Corporate","lt":"8-30","n":809,"c":13.1},{"hotel":"City Hotel","seg":"Corporate","lt":"31-90","n":338,"c":16.3},{"hotel":"City Hotel","seg":"Corporate","lt":"91-180","n":154,"c":47.4},{"hotel":"City Hotel","seg":"Corporate","lt":">180","n":11,"c":27.3},{"hotel":"City Hotel","seg":"Direct","lt":"0-7","n":2197,"c":11},{"hotel":"City Hotel","seg":"Direct","lt":"8-30","n":1183,"c":20.5},{"hotel":"City Hotel","seg":"Direct","lt":"31-90","n":1222,"c":22.3},{"hotel":"City Hotel","seg":"Direct","lt":"91-180","n":994,"c":18.5},{"hotel":"City Hotel","seg":"Direct","lt":">180","n":364,"c":24.7},{"hotel":"City Hotel","seg":"Groups","lt":"0-7","n":337,"c":13.4},{"hotel":"City Hotel","seg":"Groups","lt":"8-30","n":792,"c":24.6},{"hotel":"City Hotel","seg":"Groups","lt":"31-90","n":1696,"c":23.4},{"hotel":"City Hotel","seg":"Groups","lt":"91-180","n":1278,"c":27},{"hotel":"City Hotel","seg":"Groups","lt":">180","n":2067,"c":47},{"hotel":"City Hotel","seg":"Offline TA/TO","lt":"0-7","n":1011,"c":17.2},{"hotel":"City Hotel","seg":"Offline TA/TO","lt":"8-30","n":1449,"c":14.5},{"hotel":"City Hotel","seg":"Offline TA/TO","lt":"31-90","n":3443,"c":20.3},{"hotel":"City Hotel","seg":"Offline TA/TO","lt":"91-180","n":2869,"c":22.1},{"hotel":"City Hotel","seg":"Offline TA/TO","lt":">180","n":2882,"c":20},{"hotel":"City Hotel","seg":"Online TA","lt":"0-7","n":4852,"c":11.6},{"hotel":"City Hotel","seg":"Online TA","lt":"8-30","n":7646,"c":34.5},{"hotel":"City Hotel","seg":"Online TA","lt":"31-90","n":11744,"c":39.7},{"hotel":"City Hotel","seg":"Online TA","lt":"91-180","n":9412,"c":43.1},{"hotel":"City Hotel","seg":"Online TA","lt":">180","n":4873,"c":51.9},{"hotel":"Resort Hotel","seg":"Corporate","lt":"0-7","n":1304,"c":7.3},{"hotel":"Resort Hotel","seg":"Corporate","lt":"8-30","n":493,"c":17},{"hotel":"Resort Hotel","seg":"Corporate","lt":"31-90","n":388,"c":37.9},{"hotel":"Resort Hotel","seg":"Corporate","lt":"91-180","n":32,"c":15.6},{"hotel":"Resort Hotel","seg":"Corporate","lt":">180","n":15,"c":0},{"hotel":"Resort Hotel","seg":"Direct","lt":"0-7","n":2879,"c":5.8},{"hotel":"Resort Hotel","seg":"Direct","lt":"8-30","n":1085,"c":17.7},{"hotel":"Resort Hotel","seg":"Direct","lt":"31-90","n":1139,"c":19.1},{"hotel":"Resort Hotel","seg":"Direct","lt":"91-180","n":806,"c":19.6},{"hotel":"Resort Hotel","seg":"Direct","lt":">180","n":473,"c":26},{"hotel":"Resort Hotel","seg":"Groups","lt":"0-7","n":263,"c":12.5},{"hotel":"Resort Hotel","seg":"Groups","lt":"8-30","n":497,"c":24.5},{"hotel":"Resort Hotel","seg":"Groups","lt":"31-90","n":747,"c":30},{"hotel":"Resort Hotel","seg":"Groups","lt":"91-180","n":832,"c":23.1},{"hotel":"Resort Hotel","seg":"Groups","lt":">180","n":1876,"c":23.4},{"hotel":"Resort Hotel","seg":"Offline TA/TO","lt":"0-7","n":825,"c":5},{"hotel":"Resort Hotel","seg":"Offline TA/TO","lt":"8-30","n":937,"c":11.8},{"hotel":"Resort Hotel","seg":"Offline TA/TO","lt":"31-90","n":1508,"c":11.7},{"hotel":"Resort Hotel","seg":"Offline TA/TO","lt":"91-180","n":2046,"c":13.4},{"hotel":"Resort Hotel","seg":"Offline TA/TO","lt":">180","n":1908,"c":19.4},{"hotel":"Resort Hotel","seg":"Online TA","lt":"0-7","n":3266,"c":6},{"hotel":"Resort Hotel","seg":"Online TA","lt":"8-30","n":3203,"c":26.6},{"hotel":"Resort Hotel","seg":"Online TA","lt":"31-90","n":4644,"c":39.9},{"hotel":"Resort Hotel","seg":"Online TA","lt":"91-180","n":3792,"c":48.5},{"hotel":"Resort Hotel","seg":"Online TA","lt":">180","n":2600,"c":56.7}],"ltall":[{"hotel":"City Hotel","lt":"0-7","n":9932,"c":11.8},{"hotel":"City Hotel","lt":"8-30","n":11929,"c":28.6},{"hotel":"City Hotel","lt":"31-90","n":18453,"c":33},{"hotel":"City Hotel","lt":"91-180","n":14708,"c":36},{"hotel":"City Hotel","lt":">180","n":10200,"c":40.9},{"hotel":"Resort Hotel","lt":"0-7","n":8548,"c":6.2},{"hotel":"Resort Hotel","lt":"8-30","n":6224,"c":21.9},{"hotel":"Resort Hotel","lt":"31-90","n":8434,"c":31.1},{"hotel":"Resort Hotel","lt":"91-180","n":7509,"c":32.9},{"hotel":"Resort Hotel","lt":">180","n":6872,"c":35}],"ota":[{"hotel":"City Hotel","per":"Jul-Ago 2015","p":20,"c":46},{"hotel":"City Hotel","per":"Jul-Ago 2016","p":66,"c":30},{"hotel":"City Hotel","per":"Jul-Ago 2017","p":67,"c":35},{"hotel":"Resort Hotel","per":"Jul-Ago 2015","p":50,"c":24},{"hotel":"Resort Hotel","per":"Jul-Ago 2016","p":59,"c":33},{"hotel":"Resort Hotel","per":"Jul-Ago 2017","p":64,"c":38},{"hotel":"City Hotel","per":"Gen-Jun 2016","p":47,"c":27},{"hotel":"City Hotel","per":"Gen-Jun 2017","p":56,"c":33},{"hotel":"Resort Hotel","per":"Gen-Jun 2016","p":37,"c":20},{"hotel":"Resort Hotel","per":"Gen-Jun 2017","p":46,"c":26}],"cty":[{"hotel":"City Hotel","country":"PRT","p":22.1},{"hotel":"City Hotel","country":"FRA","p":15.6},{"hotel":"City Hotel","country":"DEU","p":11},{"hotel":"City Hotel","country":"GBR","p":8.3},{"hotel":"City Hotel","country":"ESP","p":7.2},{"hotel":"Resort Hotel","country":"PRT","p":34.9},{"hotel":"Resort Hotel","country":"GBR","p":21.1},{"hotel":"Resort Hotel","country":"ESP","p":11},{"hotel":"Resort Hotel","country":"IRL","p":6.2},{"hotel":"Resort Hotel","country":"FRA","p":5}]}
+;
+const NS='http://www.w3.org/2000/svg';
+const tip=document.getElementById('tip');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=n=>n.toLocaleString('ca-ES',{maximumFractionDigits:1});
+const LT=['0-7','8-30','31-90','91-180','>180'];
+const LTL=['0–7 dies','8–30','31–90','91–180','>180'];
+const MES=['gen','feb','mar','abr','mai','jun','jul','ago','set','oct','nov','des'];
+const HC={'City Hotel':'var(--city)','Resort Hotel':'var(--resort)'};
+const HN={'City Hotel':'Hotel urbà','Resort Hotel':'Hotel de vacances'};
+const SEG=[['Online TA','Agència en línia','var(--hot)'],['Offline TA/TO','Turoperador / agència tradicional','#7d8ca3'],['Groups','Grups','#9b7bb8'],['Direct','Directa','#3c9a8f'],['Corporate','Empresa','#c08a5b']];
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const txt=(p,x,y,s,a)=>{const t=el('text',Object.assign({x,y},a||{}),p);t.textContent=s;return t};
+function showTip(ev,s){tip.textContent=s;tip.style.opacity=1;const x=Math.min(ev.clientX+14,innerWidth-250);tip.style.left=x+'px';tip.style.top=(ev.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+function clear(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);return svg.clientWidth<120}
+
+// generic line chart over LT categories
+function lines(svg,series,ymax){
+ if(clear(svg))return;const W=svg.clientWidth,H=+svg.getAttribute('height');
+ const m={l:44,r:16,t:16,b:34},w=W-m.l-m.r,h=H-m.t-m.b;
+ const x=i=>m.l+i*w/(LT.length-1),y=v=>m.t+h-v/ymax*h;
+ for(let v=0;v<=ymax;v+=20){el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'var(--rule)'},svg);txt(svg,m.l-8,y(v)+4,v+'%',{'text-anchor':'end'})}
+ LT.forEach((l,i)=>txt(svg,x(i),H-10,W<480&&i>0?l:LTL[i],{'text-anchor':i==0?'start':i==LT.length-1?'end':'middle'}));
+ for(const s of series){
+  const pts=s.pts.map((p,i)=>p&&[x(i),y(p.c),p]).filter(Boolean);
+  el('path',{d:'M'+pts.map(p=>p[0]+','+p[1]).join('L'),fill:'none',stroke:s.col,'stroke-width':s.w||3,'stroke-linejoin':'round',opacity:s.op??1},svg);
+  for(const p of pts){const c=el('circle',{cx:p[0],cy:p[1],r:s.w>3?6:4.5,fill:s.col,stroke:'var(--bg)','stroke-width':2,opacity:s.op??1},svg);
+   c.addEventListener('pointermove',e=>showTip(e,`${s.name} · ${p[2].lt} dies: ${fmt(p[2].c)}% cancel·lades (${fmt(p[2].n)} reserves)`));c.addEventListener('pointerleave',hideTip)}
+  if(s.label){const l=pts[pts.length-1];txt(svg,l[0]-8,l[1]+(s.dy||-12),s.label,{'text-anchor':'end',style:'font-weight:600;fill:'+s.col})}
+ }
+}
+
+// hero
+const g0=document.getElementById('g0');
+function draw0(){lines(g0,['City Hotel','Resort Hotel'].map(h=>({name:HN[h],col:HC[h],w:4,label:HN[h],dy:h=='City Hotel'?32:-14,pts:LT.map(l=>D.lt.find(d=>d.hotel==h&&d.seg=='Online TA'&&d.lt==l))})),60)}
+
+// context
+let hc='Resort Hotel';
+const g1a=document.getElementById('g1a'),g1b=document.getElementById('g1b'),g1c=document.getElementById('g1c');
+function bars(svg,key,max,unit,ref){
+ if(clear(svg))return;const W=svg.clientWidth,H=+svg.getAttribute('height');const m={l:44,r:8,t:12,b:28},w=W-m.l-m.r,h=H-m.t-m.b;
+ const rows=D.mo.filter(d=>d.hotel==hc),bw=w/12;
+ const step=max>1000?500:50;
+ const unitTip={arr:' arribades',occ:' habitacions ocupades per nit',adr:' €'}[key];
+ for(let v=0;v<=max;v+=step){const yy=m.t+h-v/max*h;el('line',{x1:m.l,x2:W-m.r,y1:yy,y2:yy,stroke:'var(--rule)'},svg);txt(svg,m.l-8,yy+4,fmt(v),{'text-anchor':'end'})}
+ rows.forEach((d,i)=>{const v=d[key],bh=v/max*h;const r=el('rect',{x:m.l+i*bw+bw*.15,y:m.t+h-bh,width:bw*.7,height:bh,rx:2,fill:HC[hc]},svg);
+  r.addEventListener('pointermove',e=>showTip(e,`${MES[i]}: ${fmt(v)}${unitTip} · estada mitjana ${fmt(d.dur)} nits`));r.addEventListener('pointerleave',hideTip);
+  if(W>420||i%2==0)txt(svg,m.l+i*bw+bw/2,H-8,MES[i],{'text-anchor':'middle'})});
+ if(ref){const yy=m.t+h-ref/max*h;el('line',{x1:m.l,x2:W-m.r,y1:yy,y2:yy,stroke:'var(--hot)','stroke-width':2,'stroke-dasharray':'5 4'},svg);txt(svg,W-m.r,yy-7,'≈'+ref+': hotel ple?',{'text-anchor':'end',style:'font-weight:600;fill:var(--hot)'})}
+}
+const OBS={'City Hotel':[['×2,0','arribades entre el mes més fluix i el més fort. Pics a la primavera i la tardor; a l\'estiu baixen.'],['×2,0','habitacions ocupades, de 104 per nit al gener a unes 200 de març a octubre. Es mou igual que les arribades, perquè l\'estada és sempre d\'unes 3 nits.'],['×1,5','preu per nit al llarg de l\'any. Bastant estable.']],
+ 'Resort Hotel':[['×1,4','arribades entre el mes més fluix i el més fort. Gairebé iguals tot l\'any.'],['×2,2','habitacions ocupades: de 83 per nit al gener a 180 a l\'agost. Aquí sí que es nota l\'estiu.'],['×3,7','preu per nit: de 50 € al gener a 184 € a l\'agost.']]};
+function draw1(){bars(g1a,'arr',2500,' arribades');bars(g1c,'occ',250,'',hc=='Resort Hotel'?180:0);bars(g1b,'adr',200,' €');document.getElementById('obs').innerHTML=OBS[hc].map(o=>`<div><b style="color:${HC[hc]}">${o[0]}</b>${o[1]}</div>`).join('')}
+
+// deposit bars
+const dn={'No Deposit':'Sense dipòsit','Non Refund':'No reemborsable','Refundable':'Reemborsable'};
+document.getElementById('dep').innerHTML=D.dep.map(d=>`<div class="row"><span>${dn[d.dep]}<br><span class="k">(${fmt(d.n)})</span></span><div class="track"><div class="fill" style="width:${d.c}%;background:${d.dep=='Non Refund'?'var(--hot)':'var(--gray)'}"></div></div><strong>${fmt(d.c)}%</strong></div>`).join('');
+
+// core
+let hl='City Hotel',focus='Online TA';
+const g3=document.getElementById('g3');
+function draw3(){
+ const ser=SEG.map(([k,n,c])=>({k,name:n,col:c,w:k==focus?5:2.5,op:k==focus?1:.55,label:k==focus?n:null,pts:LT.map(l=>{const d=D.lt.find(d=>d.hotel==hl&&d.seg==k&&d.lt==l);return d&&d.n>=50?d:null})}));
+ ser.sort((a,b)=>(a.k==focus)-(b.k==focus));
+ lines(g3,ser,60);
+ document.getElementById('key').innerHTML=SEG.map(([k,n,c])=>`<button data-k="${k}" aria-pressed="${k==focus}"><i style="background:${c}"></i>${n}</button>`).join('');
+}
+document.getElementById('key').addEventListener('click',e=>{const b=e.target.closest('button');if(b){focus=b.dataset.k;draw3()}});
+
+// growth slopes
+function slope(svg,pers){
+ if(clear(svg))return;const W=svg.clientWidth,H=+svg.getAttribute('height');const m={l:60,r:W>420?160:60,t:20,b:30},w=W-m.l-m.r,h=H-m.t-m.b;
+ const x=i=>m.l+i*w/(pers.length-1),y=v=>m.t+h-(v-10)/(70-10)*h;
+ pers.forEach((p,i)=>{el('line',{x1:x(i),x2:x(i),y1:m.t,y2:m.t+h,stroke:'var(--rule)'},svg);txt(svg,x(i),H-8,p.slice(-4),{'text-anchor':'middle'})});
+ for(const hh of ['City Hotel','Resort Hotel']){
+  const v=pers.map(p=>D.ota.find(d=>d.hotel==hh&&d.per==p));
+  el('path',{d:'M'+v.map((d,i)=>x(i)+','+y(d.p)).join('L'),fill:'none',stroke:HC[hh],'stroke-width':3.5},svg);
+  v.forEach((d,i)=>{const c=el('circle',{cx:x(i),cy:y(d.p),r:6,fill:HC[hh],stroke:'var(--bg)','stroke-width':2},svg);
+   c.addEventListener('pointermove',e=>showTip(e,`${HN[hh]} · ${d.per}: ${d.p}% per agència en línia`));c.addEventListener('pointerleave',hideTip);
+   if(i==0)txt(svg,x(i)-10,y(d.p)+4,d.p+'%',{'text-anchor':'end',style:'font-weight:600;fill:'+HC[hh]});
+   if(i==v.length-1)txt(svg,x(i)+10,y(d.p)+(hh=='City Hotel'?-4:14),d.p+'% '+(W>420?HN[hh]:''),{style:'font-weight:600;fill:'+HC[hh]})});
+ }
+}
+function draw4(){slope(document.getElementById('g4a'),['Gen-Jun 2016','Gen-Jun 2017']);slope(document.getElementById('g4b'),['Jul-Ago 2015','Jul-Ago 2016','Jul-Ago 2017'])}
+
+function toggle(ids,set,draw){ids.forEach(id=>document.getElementById(id).addEventListener('click',e=>{ids.forEach(j=>document.getElementById(j).setAttribute('aria-pressed',j==id));set(e.currentTarget.dataset.h);draw()}))}
+toggle(['c-city','c-res'],h=>hc=h,draw1);
+toggle(['l-city','l-res'],h=>hl=h,draw3);
+
+const PIC=[['Agència en línia, 0–7 dies d\'antelació',9.1,0],['Turoperador, més de 180 dies',8.0,0],['Reserva directa, més de 180 dies',7.5,0],['Agència en línia, més de 180 dies',4.6,1]];
+document.getElementById('picto').innerHTML=PIC.map(([l,v,h])=>{const c=h?'var(--hot)':'currentColor';return `<div class="prow" style="color:${h?'var(--hot)':'inherit'}"><span>${l}</span><div class="sq">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,v-i))*100;return `<i style="border-color:${c};background:linear-gradient(90deg,${c} ${f}%,transparent ${f}%)"></i>`}).join('')}</div><b>${v.toFixed(1).replace('.',',')}</b></div>`}).join('');
+function all(){draw0();draw1();draw3();draw4()}
+const ro=new ResizeObserver(()=>all());ro.observe(document.body);
+all();
+}
+</script>
+</body>
+</html>
